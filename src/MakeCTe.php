@@ -662,9 +662,10 @@ class MakeCTe
                     $this->dom->appChild($this->IBSCBS, $this->gEstornoCred, 'Falta tag "IBSCBS"');
                 }
                 $this->dom->appChild($this->imp, $this->IBSCBS, 'Falta tag "imp"');
-                if (isset($this->vTotDFe)) {
-                    $this->dom->appChild($this->imp, $this->vTotDFe, 'Falta tag "imp"');
-                }
+            }
+            // vTotDFe independe do grupo IBSCBS (minOccurs=0 nos dois): sem ele a SEFAZ rejeita (360/531)
+            if (isset($this->vTotDFe)) {
+                $this->dom->appChild($this->imp, $this->vTotDFe, 'Falta tag "imp"');
             }
         }
         $this->dom->appChild($this->infCte, $this->imp, 'Falta tag "imp"');
