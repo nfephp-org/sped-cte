@@ -5214,7 +5214,7 @@ class MakeCTe
      */
     public function tagCompraGov($std)
     {
-        $possible = ['tpEnteGov', 'pRedutor'];
+        $possible = ['tpEnteGov', 'pRedutor', 'tpOperGov', 'refDFeAnt'];
         $std = $this->equilizeParameters($std, $possible);
         $identificador = '# <gCompraGov> - ';
         $gc = $this->dom->createElement("gCompraGov");
@@ -5232,6 +5232,23 @@ class MakeCTe
             true,
             $identificador . "Percentual de redução de alíquota em compra governamental (pRedutor)"
         );
+        $this->dom->addChild(
+            $gc,
+            "tpOperGov",
+            $std->tpOperGov,
+            true,
+            $identificador . "Tipo de operação com o ente governamental (tpOperGov)"
+        );
+        // refDFeAnt: chave do documento anterior, 0-99, só nas operações 2 e 3 (pagamento)
+        foreach ((array) ($std->refDFeAnt ?? []) as $refDFeAnt) {
+            $this->dom->addChild(
+                $gc,
+                "refDFeAnt",
+                $refDFeAnt,
+                false,
+                $identificador . "Chave de acesso do documento fiscal anterior (refDFeAnt)"
+            );
+        }
         $this->gCompraGov = $gc;
         return $gc;
     }
@@ -5422,7 +5439,7 @@ class MakeCTe
                 $this->dom->addChild(
                     $gRed,
                     "pAliqEfet",
-                    $this->conditionalNumberFormatting($std->gIBSUF_pAliqEfet ?? null),
+                    $this->conditionalNumberFormatting($std->gIBSUF_pAliqEfet ?? null, 4),
                     true,
                     "$identificador Alíquota Efetiva do IBS de competência das UF "
                     . "que será aplicada a Base de Cálculo (pAliqEfet)"
@@ -5500,7 +5517,7 @@ class MakeCTe
                 $this->dom->addChild(
                     $gRed,
                     "pAliqEfet",
-                    $this->conditionalNumberFormatting($std->gIBSMun_pAliqEfet ?? null),
+                    $this->conditionalNumberFormatting($std->gIBSMun_pAliqEfet ?? null, 4),
                     true,
                     "$identificador Alíquota Efetiva do IBS de competência das UF que será aplicada "
                     . "a Base de Cálculo (pAliqEfet)"
@@ -5585,7 +5602,7 @@ class MakeCTe
                 $this->dom->addChild(
                     $gRed,
                     "pAliqEfet",
-                    $this->conditionalNumberFormatting($std->gCBS_pAliqEfet ?? null),
+                    $this->conditionalNumberFormatting($std->gCBS_pAliqEfet ?? null, 4),
                     true,
                     "$identificador Alíquota Efetiva do IBS de competência das UF que será aplicada "
                     . "a Base de Cálculo (pAliqEfet)"
