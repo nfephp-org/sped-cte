@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2025 rel. 2 (x64) (https://www.altova.com) by PROCERGS (Procergs - Centro de Tecnologia da Informação e Comunicação do Estado do Rio Grande do Sul S.A.) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.portalfiscal.inf.br/cte" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" targetNamespace="http://www.portalfiscal.inf.br/cte" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:include schemaLocation="eventoCTeTiposBasico_v4.00.xsd"/>
+	<xs:element name="evEstornoApropCredPres">
+		<xs:annotation>
+			<xs:documentation>Schema XML de validação do evento estorno de apropriação do crédito presumido 211111</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="descEvento">
+					<xs:annotation>
+						<xs:documentation>Descrição do Evento - “Estorno 
+da Apropriação do Crédito 
+Presumido”</xs:documentation>
+					</xs:annotation>
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:whiteSpace value="preserve"/>
+							<xs:enumeration value="Estorno da Apropriação do Crédito Presumido"/>
+							<xs:enumeration value="Estorno da Apropriacao do Credito Presumido"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:element>
+				<xs:element name="nProt" type="TProt">
+					<xs:annotation>
+						<xs:documentation>Número do Protocolo de autorização do DFe</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="nProtApropCredPres" type="TProt">
+					<xs:annotation>
+						<xs:documentation>Número do Protocolo de autorização do evento de apropriação de credito presumido</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="idEvento">
+					<xs:annotation>
+						<xs:documentation>Identificação do evento composta por Chave de acesso + codigo do tipo de evento + número sequencial do evento</xs:documentation>
+					</xs:annotation>
+					<xs:simpleType>
+						<xs:restriction base="TString">
+							<xs:pattern value="[0-9]{12}[A-Z0-9]{12}[0-9]{29}"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:element>
+				<xs:element name="vCredPresIBS" type="TDec_1302">
+					<xs:annotation>
+						<xs:documentation>Valor do estorno do crédito presumido de IBS</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="vCredPresCBS" type="TDec_1302">
+					<xs:annotation>
+						<xs:documentation>Valor do estorno do crédito presumido da CBS</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

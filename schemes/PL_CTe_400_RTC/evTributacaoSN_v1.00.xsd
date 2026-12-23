@@ -3,7 +3,7 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.portalfiscal.inf.br/cte" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" targetNamespace="http://www.portalfiscal.inf.br/cte" elementFormDefault="qualified" attributeFormDefault="unqualified">
 	<xs:include schemaLocation="eventoCTeTiposBasico_v4.00.xsd"/>
 	<xs:include schemaLocation="DFeTiposBasicos_v1.00.xsd"/>
-	<xs:element name="evTributacaoSN">
+	<xs:element name="evTribSN">
 		<xs:annotation>
 			<xs:documentation>Schema XML de validação do evento de Tributação do SN 412140</xs:documentation>
 		</xs:annotation>

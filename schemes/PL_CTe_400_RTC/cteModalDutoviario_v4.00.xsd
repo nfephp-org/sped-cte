@@ -24,6 +24,11 @@
 						<xs:documentation>Data de Fim da prestação do serviço</xs:documentation>
 					</xs:annotation>
 				</xs:element>
+				<xs:element name="dRefPgto" type="TData" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>Data de referênica do pagamento</xs:documentation>
+					</xs:annotation>
+				</xs:element>
 				<xs:element name="classDuto" minOccurs="0">
 					<xs:annotation>
 						<xs:documentation>Classificação do Dutoviário</xs:documentation>

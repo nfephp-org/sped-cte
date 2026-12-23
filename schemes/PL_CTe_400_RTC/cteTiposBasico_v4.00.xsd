@@ -8173,7 +8173,7 @@ Observação: 28 caracteres são representados no schema como 20 bytes do tipo b
 			<xs:whiteSpace value="preserve"/>
 			<xs:minLength value="1"/>
 			<xs:maxLength value="60"/>
-			<xs:pattern value="[^@]+@[^\.]+\..+"/>
+			<xs:pattern value="[^\s@]+@[^\s@]+\.[^\s@]{2,}"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="TFinCTe">

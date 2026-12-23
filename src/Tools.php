@@ -930,7 +930,7 @@ class Tools extends ToolsCommon
         $uf = $this->validKeyByUF($chave);
         $tpEvento = 110300;
         $tagAdic = "<evVincPgto>"
-            . "<descEvento>Vinculacao Pagamento</descEvento>"
+            . "<descEvento>Vinculacao do Pagamento</descEvento>"
             . "<nProt>$nProt</nProt>"
             . self::serializerVincPgto($pagamentos)
             . "</evVincPgto>";
@@ -957,7 +957,7 @@ class Tools extends ToolsCommon
         $uf = $this->validKeyByUF($chave);
         $tpEvento = 110301;
         $tagAdic = "<evCancVincPgto>"
-            . "<descEvento>Cancelamento da Vinculacao do Pagamento</descEvento>"
+            . "<descEvento>Cancelamento da vinculacao do pagamento</descEvento>"
             . "<nProt>$nProt</nProt>"
             . "<nProtVincPgto>$nProtVincPgto</nProtVincPgto>"
             . "</evCancVincPgto>";
@@ -973,7 +973,7 @@ class Tools extends ToolsCommon
     /**
      * Evento 211110 - Apropriacao do credito presumido (NT 2026.004), gerado pelo tomador do
      * servico de CT-e emitido por TAC (tpEmis=3 ou procEmi=4) ou MEI (CRT=4).
-     * Autorizado exclusivamente na SVRS; nSeqEvento maximo 1.
+     * Autorizado exclusivamente na SVRS; evento incremental, nSeqEvento de 1 a 999.
      * @param string $chave chave do CT-e
      * @param float $vBCCredPres base de calculo do credito presumido
      * @param string $cCredPres codigo da tabela cCredPres (2 digitos)
@@ -996,6 +996,50 @@ class Tools extends ToolsCommon
     ) {
         $tpEvento = 211110;
         $tagAdic = self::serializerApropriaCredPres($vBCCredPres, $cCredPres, $ibs, $cbs, $declaraPagamento);
+        return $this->sefazEvento(
+            $ufEvento,
+            $chave,
+            $tpEvento,
+            $nSeqEvento,
+            $tagAdic
+        );
+    }
+
+    /**
+     * Evento 211111 - Estorno da apropriacao do credito presumido (NT 2026.004), gerado pelo tomador
+     * do servico para estornar valores de um evento 211110 autorizado.
+     * Autorizado exclusivamente na SVRS; evento incremental, nSeqEvento de 1 a 999.
+     * @param string $chave chave do CT-e
+     * @param string $nProt protocolo de autorizacao do CT-e
+     * @param string $nProtApropCredPres protocolo do evento 211110 a ser estornado
+     * @param float $vCredPresIBS valor do estorno do credito presumido do IBS
+     * @param float $vCredPresCBS valor do estorno do credito presumido da CBS
+     * @param int $nSeqEventoAprop No. sequencial do evento 211110 a ser estornado
+     * @param int $nSeqEvento No. sequencial do evento
+     * @param string $ufEvento UF do ambiente autorizador (SVRS)
+     * @return string
+     */
+    public function sefazEstornaApropriaCredPres(
+        $chave,
+        $nProt,
+        $nProtApropCredPres,
+        $vCredPresIBS,
+        $vCredPresCBS,
+        $nSeqEventoAprop = 1,
+        $nSeqEvento = 1,
+        $ufEvento = 'RS'
+    ) {
+        $tpEvento = 211111;
+        // identificacao do evento estornado: chave + tpEvento + nSeqEvento
+        $idEvento = $chave . '211110' . str_pad((string) $nSeqEventoAprop, 3, '0', STR_PAD_LEFT);
+        $tagAdic = '<evEstornoApropCredPres>'
+            . '<descEvento>Estorno da Apropriacao do Credito Presumido</descEvento>'
+            . "<nProt>$nProt</nProt>"
+            . "<nProtApropCredPres>$nProtApropCredPres</nProtApropCredPres>"
+            . "<idEvento>$idEvento</idEvento>"
+            . '<vCredPresIBS>' . number_format($vCredPresIBS, 2, '.', '') . '</vCredPresIBS>'
+            . '<vCredPresCBS>' . number_format($vCredPresCBS, 2, '.', '') . '</vCredPresCBS>'
+            . '</evEstornoApropCredPres>';
         return $this->sefazEvento(
             $ufEvento,
             $chave,
@@ -1051,12 +1095,12 @@ class Tools extends ToolsCommon
             case 110300:
                 //vinculação de pagamento
                 $std->alias = 'evVincPgto';
-                $std->desc = 'Vinculacao Pagamento';
+                $std->desc = 'Vinculacao do Pagamento';
                 break;
             case 110301:
                 //cancelamento da vinculação de pagamento
                 $std->alias = 'evCancVincPgto';
-                $std->desc = 'Cancelamento da Vinculacao do Pagamento';
+                $std->desc = 'Cancelamento da vinculacao do pagamento';
                 break;
             case 610110:
                 //Serviço em desacordo

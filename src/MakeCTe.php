@@ -4179,7 +4179,13 @@ class MakeCTe
         $possible = [
             'vTar',
             'dIni',
-            'dFim'
+            'dFim',
+            'dRefPgto',
+            'classDuto',
+            'tpContratacao',
+            'codPontoEntrada',
+            'codPontoSaida',
+            'nContrato'
         ];
         $std = $this->equilizeParameters($std, $possible);
         $identificador = '#1 <duto> - ';
@@ -4204,6 +4210,48 @@ class MakeCTe
             $std->dFim,
             true,
             $identificador . 'Data de Fim da prestação do serviço'
+        );
+        $this->dom->addChild(
+            $this->duto,
+            'dRefPgto',
+            $std->dRefPgto,
+            false,
+            $identificador . 'Data de referência do pagamento'
+        );
+        $this->dom->addChild(
+            $this->duto,
+            'classDuto',
+            $std->classDuto,
+            false,
+            $identificador . 'Classificação do Dutoviário (1-Gasoduto; 2-Mineroduto; 3-Oleoduto)'
+        );
+        $this->dom->addChild(
+            $this->duto,
+            'tpContratacao',
+            $std->tpContratacao,
+            false,
+            $identificador . 'Tipo de contratação do serviço de transporte (apenas para gasoduto)'
+        );
+        $this->dom->addChild(
+            $this->duto,
+            'codPontoEntrada',
+            $std->codPontoEntrada,
+            false,
+            $identificador . 'Código do Ponto de Entrada'
+        );
+        $this->dom->addChild(
+            $this->duto,
+            'codPontoSaida',
+            $std->codPontoSaida,
+            false,
+            $identificador . 'Código do Ponto de Saída'
+        );
+        $this->dom->addChild(
+            $this->duto,
+            'nContrato',
+            $std->nContrato,
+            false,
+            $identificador . 'Número do Contrato de Capacidade'
         );
         return $this->duto;
     }
